@@ -20,7 +20,7 @@ jobs:
       - run: cargo build --release
       - run: |
           cp ./target/release/geometry-rays-fyre ./
-          7z a Geometry-Rays-${{ github.ref_name }}-linux-x64.zip geometry-rays-fyre Resources mods save-data Geometry-Rays
+          7z a Geometry-Rays-${{ github.ref_name }}-linux-x64.zip geometry-rays-fyre Resources mods save-data
 
   # linux-arm64:
   #   runs-on: ubuntu-24.04-arm
