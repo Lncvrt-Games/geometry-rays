@@ -14,6 +14,8 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+          cache: true
+          cache-key: linux-x64
       - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
       - run: cargo build --release
       - run: |
@@ -32,6 +34,8 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+          cache: true
+          cache-key: linux-arm64
       - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
       - run: cargo build --release
       - run: |
@@ -50,6 +54,8 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+          cache: true
+          cache-key: windows-x64
       - run: cargo build --release --target x86_64-pc-windows-msvc
       - run: |
           mkdir Geometry-Rays
@@ -68,6 +74,8 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+          cache: true
+          cache-key: windows-arm64
       - run: rustup target add aarch64-pc-windows-msvc
       - run: cargo build --release --target aarch64-pc-windows-msvc
       - run: |
@@ -81,12 +89,14 @@ jobs:
           path: Geometry-Rays
 
   macos-universal:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+          cache: true
+          cache-key: macos-universal
       - run: cargo build --release --target x86_64-apple-darwin
       - run: cargo build --release --target aarch64-apple-darwin
       - run: |
