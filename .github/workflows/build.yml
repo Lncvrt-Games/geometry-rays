@@ -16,7 +16,7 @@ jobs:
           components: rustfmt
           cache: true
           cache-key: ${{ github.job }}
-      - run: sudo apt update && sudo apt upgrade -y && sudo apt install libasound2-dev pkg-config p7zip-full -y
+      - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
       - run: cargo build --release
       - run: |
           cp ./target/release/geometry-rays-fyre ./
