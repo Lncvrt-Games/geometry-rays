@@ -7,34 +7,56 @@ on:
   workflow_dispatch:
 
 jobs:
-  linux-x64:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: rustfmt
-          cache: true
-          cache-key: ${{ github.job }}
-      - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
-      - run: cargo build --release
-      - run: |
-          cp ./target/release/geometry-rays-fyre ./
-          7z a Geometry-Rays-${{ github.ref_name }}-${{ github.job }}.zip geometry-rays-fyre Resources mods save-data
-
-  # windows-x64:
-  #   runs-on: windows-latest
+  # linux-x64:
+  #   runs-on: ubuntu-24.04
   #   steps:
+  #     - name: Require a tag
+  #       if: github.ref_type != 'tag'
+  #       shell: bash
+  #       run: |
+  #         echo "Run this workflow from a tag (e.g. v1.0.0), not a branch." >&2
+  #         exit 1
+
   #     - uses: actions/checkout@v7
   #     - uses: actions-rust-lang/setup-rust-toolchain@v2
   #       with:
   #         components: rustfmt
   #         cache: true
-  #         cache-key: windows-x64
-  #     - run: cargo build --release --target x86_64-pc-windows-msvc
-  #     - run: |
-  #         Copy-Item .\target\x86_64-pc-windows-msvc\release\geometry-rays-fyre.exe .\
-  #       shell: pwsh
+  #         cache-key: ${{ github.job }}
+  #     - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
+  #     - run: cargo build --release
+
+      # - name: Zip build
+      #   shell: bash
+      #   run: |
+  #         cp ./target/release/geometry-rays-fyre ./
+  #         7z a Geometry-Rays-${{ github.ref_name }}-${{ github.job }}.zip geometry-rays-fyre Resources mods save-data
+
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Require a tag
+        if: github.ref_type != 'tag'
+        shell: bash
+        run: |
+          echo "Run this workflow from a tag (e.g. v1.0.0), not a branch." >&2
+          exit 1
+
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          components: rustfmt
+          cache: true
+          cache-key: windows-x64
+      - name: Setup 7-Zip
+        uses: milliewalky/setup-7-zip@v2
+      - run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Zip build
+        shell: bash
+        run: |
+          cp ./target/release/geometry-rays-fyre.exe ./
+          7z a Geometry-Rays-${{ github.ref_name }}-${{ github.job }}.zip geometry-rays-fyre.exe Resources mods save-data
 
   # macos-universal:
   #   runs-on: macos-latest
