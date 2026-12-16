@@ -68,6 +68,7 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+      - run: rustup target add aarch64-pc-windows-msvc
       - run: cargo build --release --target aarch64-pc-windows-msvc
       - run: |
           mkdir Geometry-Rays
