@@ -27,83 +27,83 @@ jobs:
           name: Geometry-Rays-linux-x64
           path: Geometry-Rays
 
-  linux-arm64:
-    runs-on: ubuntu-24.04-arm
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: rustfmt
-          cache: true
-          cache-key: linux-arm64
-      - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
-      - run: cargo build --release
-      - run: |
-          mkdir Geometry-Rays
-          cp ./target/release/geometry-rays-fyre ./Geometry-Rays
-          cp -r Resources mods save-data Geometry-Rays
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Geometry-Rays-linux-arm64
-          path: Geometry-Rays
+  # linux-arm64:
+  #   runs-on: ubuntu-24.04-arm
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions-rust-lang/setup-rust-toolchain@v2
+  #       with:
+  #         components: rustfmt
+  #         cache: true
+  #         cache-key: linux-arm64
+  #     - run: sudo apt update && sudo apt install libasound2-dev pkg-config p7zip-full -y
+  #     - run: cargo build --release
+  #     - run: |
+  #         mkdir Geometry-Rays
+  #         cp ./target/release/geometry-rays-fyre ./Geometry-Rays
+  #         cp -r Resources mods save-data Geometry-Rays
+  #     - uses: actions/upload-artifact@v7
+  #       with:
+  #         name: Geometry-Rays-linux-arm64
+  #         path: Geometry-Rays
 
-  windows-x64:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: rustfmt
-          cache: true
-          cache-key: windows-x64
-      - run: cargo build --release --target x86_64-pc-windows-msvc
-      - run: |
-          mkdir Geometry-Rays
-          Copy-Item .\target\x86_64-pc-windows-msvc\release\geometry-rays-fyre.exe .\Geometry-Rays\
-          Copy-Item -Recurse Resources,mods,'save-data' -Destination .\Geometry-Rays
-        shell: pwsh
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Geometry-Rays-windows-x64
-          path: Geometry-Rays
+  # windows-x64:
+  #   runs-on: windows-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions-rust-lang/setup-rust-toolchain@v2
+  #       with:
+  #         components: rustfmt
+  #         cache: true
+  #         cache-key: windows-x64
+  #     - run: cargo build --release --target x86_64-pc-windows-msvc
+  #     - run: |
+  #         mkdir Geometry-Rays
+  #         Copy-Item .\target\x86_64-pc-windows-msvc\release\geometry-rays-fyre.exe .\Geometry-Rays\
+  #         Copy-Item -Recurse Resources,mods,'save-data' -Destination .\Geometry-Rays
+  #       shell: pwsh
+  #     - uses: actions/upload-artifact@v7
+  #       with:
+  #         name: Geometry-Rays-windows-x64
+  #         path: Geometry-Rays
 
-  windows-arm64:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: rustfmt
-          cache: true
-          cache-key: windows-arm64
-      - run: rustup target add aarch64-pc-windows-msvc
-      - run: cargo build --release --target aarch64-pc-windows-msvc
-      - run: |
-          mkdir Geometry-Rays
-          Copy-Item .\target\aarch64-pc-windows-msvc\release\geometry-rays-fyre.exe .\Geometry-Rays\
-          Copy-Item -Recurse Resources,mods,'save-data' -Destination .\Geometry-Rays
-        shell: pwsh
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Geometry-Rays-windows-arm64
-          path: Geometry-Rays
+  # windows-arm64:
+  #   runs-on: windows-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions-rust-lang/setup-rust-toolchain@v2
+  #       with:
+  #         components: rustfmt
+  #         cache: true
+  #         cache-key: windows-arm64
+  #     - run: rustup target add aarch64-pc-windows-msvc
+  #     - run: cargo build --release --target aarch64-pc-windows-msvc
+  #     - run: |
+  #         mkdir Geometry-Rays
+  #         Copy-Item .\target\aarch64-pc-windows-msvc\release\geometry-rays-fyre.exe .\Geometry-Rays\
+  #         Copy-Item -Recurse Resources,mods,'save-data' -Destination .\Geometry-Rays
+  #       shell: pwsh
+  #     - uses: actions/upload-artifact@v7
+  #       with:
+  #         name: Geometry-Rays-windows-arm64
+  #         path: Geometry-Rays
 
-  macos-universal:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: rustfmt
-          cache: true
-          cache-key: macos-universal
-      - run: cargo build --release --target x86_64-apple-darwin
-      - run: cargo build --release --target aarch64-apple-darwin
-      - run: |
-          mkdir Geometry-Rays
-          lipo -create ./target/x86_64-apple-darwin/release/geometry-rays-fyre ./target/aarch64-apple-darwin/release/geometry-rays-fyre -output ./Geometry-Rays/geometry-rays
-          cp -r Resources mods save-data Geometry-Rays
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Geometry-Rays-macos-universal
-          path: Geometry-Rays
+  # macos-universal:
+  #   runs-on: macos-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions-rust-lang/setup-rust-toolchain@v2
+  #       with:
+  #         components: rustfmt
+  #         cache: true
+  #         cache-key: macos-universal
+  #     - run: cargo build --release --target x86_64-apple-darwin
+  #     - run: cargo build --release --target aarch64-apple-darwin
+  #     - run: |
+  #         mkdir Geometry-Rays
+  #         lipo -create ./target/x86_64-apple-darwin/release/geometry-rays-fyre ./target/aarch64-apple-darwin/release/geometry-rays-fyre -output ./Geometry-Rays/geometry-rays
+  #         cp -r Resources mods save-data Geometry-Rays
+  #     - uses: actions/upload-artifact@v7
+  #       with:
+  #         name: Geometry-Rays-macos-universal
+  #         path: Geometry-Rays
