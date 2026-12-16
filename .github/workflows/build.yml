@@ -35,12 +35,12 @@ jobs:
   windows-x64:
     runs-on: windows-latest
     steps:
-      - name: Require a tag
-        if: github.ref_type != 'tag'
-        shell: bash
-        run: |
-          echo "Run this workflow from a tag (e.g. v1.0.0), not a branch." >&2
-          exit 1
+      # - name: Require a tag
+      #   if: github.ref_type != 'tag'
+      #   shell: bash
+      #   run: |
+      #     echo "Run this workflow from a tag (e.g. v1.0.0), not a branch." >&2
+      #     exit 1
 
       - uses: actions/checkout@v7
       - uses: actions-rust-lang/setup-rust-toolchain@v2
